@@ -1,1 +1,83 @@
-<!doctype html><title>Hero's Vellum</title><p>Coming soon.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Hero&#39;s Vellum</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #15120f;
+      --panel: #221d18;
+      --line: #3b3229;
+      --text: #ece3d3;
+      --muted: #a89a86;
+      --accent: #c9a25b;
+      --accent-text: #1b1510;
+      --error: #e57a6b;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      background: radial-gradient(circle at 50% 20%, #241e18 0%, var(--bg) 70%);
+      color: var(--text);
+      font: 16px/1.5 Georgia, "Times New Roman", serif;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    main {
+      width: 100%; max-width: 360px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 32px 28px 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    h1 {
+      margin: 0 0 4px; text-align: center;
+      font-size: 30px; font-weight: normal; letter-spacing: 0.02em;
+      color: var(--accent);
+    }
+    p.sub { margin: 0 0 24px; text-align: center; color: var(--muted); font-size: 14px; }
+    label.field { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+    input[type=password] {
+      width: 100%; padding: 10px 12px; font: inherit; color: var(--text);
+      background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+    }
+    input[type=password]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .remember { display: flex; gap: 8px; align-items: center; margin: 14px 0 18px;
+      font-size: 14px; color: var(--muted); cursor: pointer; }
+    .remember input { accent-color: var(--accent); width: 16px; height: 16px; }
+    button {
+      width: 100%; padding: 10px; font: inherit; font-weight: bold; cursor: pointer;
+      color: var(--accent-text); background: var(--accent);
+      border: 0; border-radius: 8px;
+    }
+    button:disabled { opacity: 0.6; cursor: default; }
+    .message { min-height: 1.5em; margin: 14px 0 0; text-align: center; font-size: 14px;
+      color: var(--muted); }
+    .message.error { color: var(--error); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Hero&#39;s Vellum</h1>
+    <p class="sub">Enter the password to open the app.</p>
+    <form id="gate-form" autocomplete="on">
+      <input type="text" name="username" value="Hero's Vellum" autocomplete="username" hidden>
+      <label class="field" for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password"
+             required autofocus>
+      <label class="remember">
+        <input id="remember" type="checkbox" checked>
+        Remember on this device
+      </label>
+      <button id="unlock" type="submit">Open</button>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script src="gate.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Hero&#39;s Vellum</title>
+  <script>
+    (function () {
+      var base = "/herosvellum-web/";
+      var here = location.pathname;
+      var next = here.indexOf(base + "app/") === 0 ? "?next=" + encodeURIComponent(here + location.hash) : "";
+      location.replace(base + next);
+    })();
+  </script>
+</head>
+<body style="background:#15120f;color:#ece3d3;font-family:Georgia,serif">
+  <p><a href="/herosvellum-web/" style="color:#c9a25b">Hero&#39;s Vellum</a></p>
+</body>
+</html>
