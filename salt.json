@@ -3,6 +3,6 @@
   "kdf": "PBKDF2-SHA256",
   "salt": "XM0mUemmeMy4LtCk4bKbLQ==",
   "iterations": 600000,
-  "check": "70HmzBZJV0ymnIJpXvbkr32mbKPRZqQnhCcz+tLxT5VhfbQxNzfI5rx/hJjE0tG3KQ==",
-  "build": "695eaba0798deeb4a8b3f85f7d03eeeb"
+  "check": "xfUtwQxBd+9P5aNRbyZZhzWSmjHiXFUk0/QufNaZQdjuS4WX3zbqbYahoUirx1WqDw==",
+  "build": "b3e90448bbba238c5a4791ddb2d256ea"
 }
