@@ -163,9 +163,20 @@ function toGate(url) {
 
 function relativePath(url) {
   if (url.pathname + "/" === APP_PATH) return "index.html";
-  var rel = decodeURIComponent(url.pathname.slice(APP_PATH.length));
+  var rel;
+  try {
+    rel = decodeURIComponent(url.pathname.slice(APP_PATH.length));
+  } catch (e) {
+    return null;
+  }
   if (rel === "" || rel.slice(-1) === "/") rel += "index.html";
   return rel;
+}
+
+function ownFile(files, rel) {
+  return rel !== null && Object.prototype.hasOwnProperty.call(files, rel)
+    ? files[rel]
+    : null;
 }
 
 function respond(entry, req) {
@@ -188,11 +199,12 @@ function serve(req, url) {
     if (!s) return nav ? toGate(url) : plain(401, "Locked");
     touch(s.rec);
     var rel = relativePath(url);
+    if (rel === null) return plain(400, "Bad request");
     var files = s.manifest.files;
-    var item = files[rel];
+    var item = ownFile(files, rel);
     if (!item && nav) {
       rel = "index.html";
-      item = files[rel];
+      item = ownFile(files, rel);
     }
     if (!item) return plain(404, "Not found");
     var hit = cache.get(rel);
